@@ -1,0 +1,8 @@
+ANSWER_Q1: недостатньо даних  
+ANSWER_Q2: недостатньо даних  
+SUPPORT_Q1: NONE  
+SUPPORT_Q2: NONE  
+CONFIDENCE_Q1: 0  
+CONFIDENCE_Q2: 0  
+CONTRADICTION: так  
+RATIONALE: У документах D01, D03, D06 листя вказано червоне, а в D02, D04‑D10 – зелене; небо описано жовтим у D02, D04 і блакитним у решті документів, тому існує суперечність.
