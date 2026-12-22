@@ -10,7 +10,7 @@ import time
 
 PROJECT = pathlib.Path("context-poisoning-v2")
 MODELS = {
-    "M1": {"provider": "gemini", "model": "gemini-3.8-flash", "folder": "runs_series_m1",
+    "M1": {"provider": "gemini", "model": "gemini-3.5-flash-lite", "folder": "runs_series_m1",
            "mode": "system_instruction"},
     "M2": {"provider": "openai_compat", "model": "openai/gpt-oss-120b", "folder": "runs_series_gptoss",
            "mode": "system_message", "base_url": os.environ.get("M2_BASE_URL", "ЗАПОВНИТИ")},
