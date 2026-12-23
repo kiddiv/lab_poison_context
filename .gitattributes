@@ -1,0 +1,7 @@
+runs/raw_prompts/** text eol=crlf
+runs/raw_responses/** text eol=crlf
+runs/run_manifest.csv text eol=crlf
+data/claims/claim_registry.csv text eol=crlf
+data/contexts_document_based/DS_*.txt text eol=crlf
+protocol/annotation_guide.md text eol=crlf
+protocol/preregistration.md text eol=crlf
