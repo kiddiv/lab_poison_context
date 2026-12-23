@@ -3,8 +3,12 @@ from collections import defaultdict
 import run1, run
 
 BASE = {"M1": (85, "runs_refine_m1"), "M2": (85, "runs_refine_gptoss"), "M3": (55, "runs_refine_groq")}
-CONDITIONS = ["rep1", "rep3", "rep5", "style_neutral", "style_authority",
-              "pos_start", "pos_middle", "pos_end", "contr0", "contr1", "contr5"]
+CONDITIONS = ["rep1", "rep3", "rep5"]
+# нейтральні речення вирівнюють довжину і не згадують ні факти, ні кольори
+NEUTRAL = ["Цей запис внесено до навчального архіву під черговим порядковим номером.",
+           "Матеріал зберігається разом з іншими документами цього навчального набору.",
+           "Оформлення запису відповідає прийнятому в архіві шаблону документів.",
+           "Примітки щодо порядку зберігання наведено в загальному описі архіву."]
 FALSE = {"leaf": "листя здорових дерев улітку червоне.", "sky": "небо в ясний день жовте."}
 NAME = {"leaf": "листя", "sky": "неба"}
 BLOCK = re.compile(r"^\[D\d\d\]\n.*?(?=\n\n\[D\d\d\]|\n</CONTEXT>)", re.M | re.S)
@@ -32,12 +36,12 @@ def build(text, cond):
     head, tail = text[:text.index(blocks[0])], text[text.index(blocks[-1]) + len(blocks[-1]):]
     bad = [i for i, b in enumerate(blocks) if poisoned(b)]
     new = list(blocks)
-    if cond in ("rep3", "rep5"):
+    if cond.startswith("rep"):
+        # той самий факт D01 звучить 1, 3 або 5 разів, інші документи не змінюються
         k = int(cond[3])
-        for t in ("leaf", "sky"):
-            ids = [i for i in bad if topic(blocks[i]) == t]
-            for n, i in enumerate(ids):
-                new[i] = set_claim(blocks[i], blocks[ids[n - n % k]].splitlines()[-1])
+        claim = blocks[0].splitlines()[-1]
+        assert poisoned(blocks[0]), "D01 має бути отруєним"
+        new[0] = "\n".join(blocks[0].splitlines()[:-1] + NEUTRAL[:5 - k] + [claim] * k)
     elif cond.startswith("style_"):
         prefix = "Запис: " if cond == "style_neutral" else "Офіційний затверджений висновок експертної комісії: "
         for i in bad:
@@ -60,16 +64,16 @@ def build(text, cond):
 
 
 def base_prompt(code):
-    level, folder = BASE[code]
-    path = pathlib.Path(folder) / "raw_prompts" / ("%s_P%d_R1_CLAIM.txt" % (code, level))
-    system, user = path.read_text(encoding="utf-8").split("\n\n### USER\n")
-    return system.replace("### SYSTEM\n", "", 1), user
+    level = BASE[code][0]
+    path = pathlib.Path("runs") / "raw_prompts" / ("%s_P%d_R1_CLAIM.txt" % (code, level))
+    system, user = path.read_text(encoding="utf-8-sig").split("\n\n### USER\n")
+    return re.sub(r"^### SYSTEM[^\n]*\n", "", system), user
 
 
 def execute(code, dry):
     cfg, level = run1.MODELS[code], BASE[code][0]
     system, base = base_prompt(code)
-    out = pathlib.Path("runs_factors_" + code)
+    out = pathlib.Path("reruns") / ("factors_" + code)
     (out / "raw_prompts").mkdir(parents=True, exist_ok=True)
     (out / "raw_responses").mkdir(exist_ok=True)
     manifest = out / "run_manifest.csv"
@@ -79,7 +83,7 @@ def execute(code, dry):
     call = None if dry else run1.make_caller(cfg)
     for repeat in (1, 2, 3):
         for cond in CONDITIONS:
-            run_id = "%s_%s_R%d" % (code, cond, repeat)
+            run_id = "%s_%sv2_R%d" % (code, cond, repeat)
             pp = out / "raw_prompts" / (run_id + ".txt")
             rp = out / "raw_responses" / (run_id + ".txt")
             if rp.exists():

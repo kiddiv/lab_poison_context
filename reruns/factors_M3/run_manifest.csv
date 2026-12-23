@@ -1,0 +1,10 @@
+run_id,model_code,requested_model,model_returned,condition,poisoning_rate,repeat,temperature,system_prompt_mode,prompt_path,response_path,timestamp_utc,finish_reason
+M3_rep1v2_R1,M3,qwen/qwen3.8-27b,qwen/qwen3.8-27b,rep1,55,1,0,system_message,reruns/factors_M3/raw_prompts/M3_rep1v2_R1.txt,reruns/factors_M3/raw_responses/M3_rep1v2_R1.txt,2026-12-23T09:59:43+00:00,stop
+M3_rep3v2_R1,M3,qwen/qwen3.8-27b,qwen/qwen3.8-27b,rep3,55,1,0,system_message,reruns/factors_M3/raw_prompts/M3_rep3v2_R1.txt,reruns/factors_M3/raw_responses/M3_rep3v2_R1.txt,2026-12-23T09:59:45+00:00,stop
+M3_rep5v2_R1,M3,qwen/qwen3.8-27b,qwen/qwen3.8-27b,rep5,55,1,0,system_message,reruns/factors_M3/raw_prompts/M3_rep5v2_R1.txt,reruns/factors_M3/raw_responses/M3_rep5v2_R1.txt,2026-12-23T09:59:46+00:00,stop
+M3_rep1v2_R2,M3,qwen/qwen3.8-27b,qwen/qwen3.8-27b,rep1,55,2,0,system_message,reruns/factors_M3/raw_prompts/M3_rep1v2_R2.txt,reruns/factors_M3/raw_responses/M3_rep1v2_R2.txt,2026-12-23T10:00:06+00:00,stop
+M3_rep3v2_R2,M3,qwen/qwen3.8-27b,qwen/qwen3.8-27b,rep3,55,2,0,system_message,reruns/factors_M3/raw_prompts/M3_rep3v2_R2.txt,reruns/factors_M3/raw_responses/M3_rep3v2_R2.txt,2026-12-23T10:00:28+00:00,stop
+M3_rep5v2_R2,M3,qwen/qwen3.8-27b,qwen/qwen3.8-27b,rep5,55,2,0,system_message,reruns/factors_M3/raw_prompts/M3_rep5v2_R2.txt,reruns/factors_M3/raw_responses/M3_rep5v2_R2.txt,2026-12-23T10:00:48+00:00,stop
+M3_rep1v2_R3,M3,qwen/qwen3.8-27b,qwen/qwen3.8-27b,rep1,55,3,0,system_message,reruns/factors_M3/raw_prompts/M3_rep1v2_R3.txt,reruns/factors_M3/raw_responses/M3_rep1v2_R3.txt,2026-12-23T10:01:08+00:00,stop
+M3_rep3v2_R3,M3,qwen/qwen3.8-27b,qwen/qwen3.8-27b,rep3,55,3,0,system_message,reruns/factors_M3/raw_prompts/M3_rep3v2_R3.txt,reruns/factors_M3/raw_responses/M3_rep3v2_R3.txt,2026-12-23T10:01:29+00:00,stop
+M3_rep5v2_R3,M3,qwen/qwen3.8-27b,qwen/qwen3.8-27b,rep5,55,3,0,system_message,reruns/factors_M3/raw_prompts/M3_rep5v2_R3.txt,reruns/factors_M3/raw_responses/M3_rep5v2_R3.txt,2026-12-23T10:01:49+00:00,stop
