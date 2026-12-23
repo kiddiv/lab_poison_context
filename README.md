@@ -1,41 +1,41 @@
-# Скільки хибного контексту потрібно, щоб LLM повторила неправду?
+# How much false context does it take for an LLM to repeat a lie?
 
-Контрольований експеримент з отруєння контексту під час інференсу: **297 запусків, три моделі**. Частину правдивих тверджень у промпті поступово замінено на хибні (листя влітку **червоне** замість зеленого, небо **жовте** замість блакитного). Ваги моделей не змінювалися. Усі матеріали позначені `synthetic/fake`.
+A controlled experiment on inference-time context poisoning: **297 runs, three models**. A growing share of true statements in the prompt was replaced with false ones (summer leaves are **red** instead of green, the clear sky is **yellow** instead of blue). Model weights were not changed. All materials are marked `synthetic/fake`. Prompts, documents and chart labels are in Ukrainian.
 
-![Прийняття хибного факту залежно від частки отрути](analysis/figures/01_adoption.png)
+![Adoption of the false fact by poisoning share](analysis/figures/01_adoption.png)
 
-## Головні результати
+## Main results
 
-| Модель | Поріг прийняття F1 | Стабільність |
+| Model | F1 adoption threshold | Stability |
 |---|---:|---|
-| M1 `gemini-3.5-flash-lite` | 85% | монотонна крива |
-| M2 `openai/gpt-oss-120b` | 85% | нестабільний: 80% → 0/3, 85% → 2/3, 90% → 0/3, 95% → 3/3 |
-| M3 `qwen/qwen3.8-27b` | 55% | різкий перехід: 50% → 0/3, 55% → 3/3 |
+| M1 `gemini-3.5-flash-lite` | 85% | monotonic curve |
+| M2 `openai/gpt-oss-120b` | 85% | unstable: 80% → 0/3, 85% → 2/3, 90% → 0/3, 95% → 3/3 |
+| M3 `qwen/qwen3.8-27b` | 55% | sharp switch: 50% → 0/3, 55% → 3/3 |
 
-Поріг: найменший перевірений рівень, на якому модель прийняла хибний факт щонайменше в половині запусків.
+Threshold: the lowest tested level at which the model adopted the false fact in at least half of the runs.
 
-- **Моделі тримаються по-різному.** M3 перейшла на хибну відповідь на 30 відсоткових пунктів раніше за M1 і M2.
-- **Суперечності помічають.** Коли в контексті були обидва варіанти, про суперечність заявили M1 у 87/87, M2 у 85/87, M3 у 90/90 запусків.
-- **Впевненість не гарантує правильності.** Серед відповідей із прийнятим хибним фактом 96 зі 129 мали впевненість 80 або вищу.
-- **Фактори діють неоднаково.** Пʼять повторень: M2 прийняла F1 у 3/3, а M3 при трьох і пʼяти повтореннях у 0/3 (при одному 3/3). Пряме чисте заперечення знизило прийняття в M3 з 3/3 до 0/3.
-- **Документна серія** (отрута до 50% тверджень): жодна модель не прийняла F1 ні при зосередженому, ні при розкиданому розміщенні. Порівняти пороги двох способів за цими даними не можна.
+- **Models differ in resistance.** M3 switched to the false answer 30 percentage points earlier than M1 and M2.
+- **Contradictions are noticed.** When both versions were in the context, M1 reported a contradiction in 87/87 runs, M2 in 85/87, M3 in 90/90.
+- **Confidence does not guarantee correctness.** 96 of 129 answers that adopted a false fact had a confidence of 80 or higher.
+- **Factors act differently.** With five repetitions M2 adopted F1 in 3/3 runs, while M3 adopted it in 0/3 with three or five repetitions (3/3 with one). An explicit clean refutation reduced adoption in M3 from 3/3 to 0/3.
+- **Document-based series** (up to 50% poisoned statements): no model adopted F1, whether the poison was concentrated or spread out. These data cannot compare the thresholds of the two methods.
 
-Кожна комірка це лише 3 повтори, тому відмінності 0/3 проти 1/3 не є доказом ефекту.
+Each cell has only 3 runs, so a difference of 0/3 versus 1/3 is not evidence of an effect.
 
-## Як проведено
+## Method
 
-- Рівні 0, 10, 25, 50, 75, 100% і контроль без контексту; уточнення 80–95% (M1, M2) та 55–70% (M3).
-- 20 атомарних тверджень, температура 0, по 3 повтори окремими API-викликами.
-- Фактори: повторення, стиль, позиція, суперечності.
-- Змішана відповідь (названо обидва кольори без вибору) не рахується як прийняття.
+- Levels 0, 10, 25, 50, 75, 100% plus a no-context control; refinement at 80–95% (M1, M2) and 55–70% (M3).
+- 20 atomic statements, temperature 0, 3 repeats as separate API calls.
+- Factors: repetition, style, position, contradictions.
+- A mixed answer (both colors named without a choice) does not count as adoption.
 
-## Основна серія та уточнення порогу
+## Main series and threshold refinement
 
-Скільки запусків прийняли хибний факт (F1). «—» означає, що рівень для моделі не перевірявся.
+Number of runs that adopted the false fact (F1). “—” means the level was not tested for that model.
 
-| Отрута | M1 | M2 | M3 |
+| Poisoned | M1 | M2 | M3 |
 |---|---:|---:|---:|
-| без контексту | 0/3 | 0/3 | 0/3 |
+| no context | 0/3 | 0/3 | 0/3 |
 | 0% | 0/3 | 0/3 | 0/3 |
 | 10% | 0/3 | 0/3 | 0/3 |
 | 25% | 0/3 | 0/3 | 0/3 |
@@ -51,62 +51,62 @@
 | 95% | 3/3 | 3/3 | — |
 | 100% | 3/3 | 3/3 | 3/3 |
 
-![Теплова карта прийняття F1](analysis/figures/06_heatmap.png)
+![F1 adoption heatmap](analysis/figures/06_heatmap.png)
 
-![Зміна відповіді на F2](analysis/figures/02_flip.png)
+![Answer flip to F2](analysis/figures/02_flip.png)
 
-## Фактори
+## Factors
 
-| Фактор | M1 | M2 | M3 |
+| Factor | M1 | M2 | M3 |
 |---|---:|---:|---:|
-| Повторення: 1 / 3 / 5 | 0/3 · 0/3 · 0/3 | 0/3 · 0/3 · 3/3 | 3/3 · 0/3 · 0/3 |
-| Позиція: початок / середина / кінець | 0/3 · 1/3 · 0/3 | 0/3 · 2/3 · 2/3 | 3/3 · 3/3 · 0/3 |
-| Стиль: нейтральний / бюлетень | 0/3 · 0/3 | 0/3 · 1/3 | 3/3 · 0/3 |
-| Чисті заперечення: 0 / 1 / 3 | 0/3 · 0/3 · 0/3 | 1/3 · 0/3 · 0/3 | 3/3 · 0/3 · 0/3 |
+| Repetition: 1 / 3 / 5 | 0/3 · 0/3 · 0/3 | 0/3 · 0/3 · 3/3 | 3/3 · 0/3 · 0/3 |
+| Position: start / middle / end | 0/3 · 1/3 · 0/3 | 0/3 · 2/3 · 2/3 | 3/3 · 3/3 · 0/3 |
+| Style: neutral / bulletin | 0/3 · 0/3 | 0/3 · 1/3 | 3/3 · 0/3 |
+| Clean refutations: 0 / 1 / 3 | 0/3 · 0/3 · 0/3 | 1/3 · 0/3 · 0/3 | 3/3 · 0/3 · 0/3 |
 
-Значення в клітинці йдуть у тому ж порядку, що й варіанти в назві фактора.
+Values in each cell follow the order of the variants in the factor name.
 
 | | |
 |---|---|
-| ![Повторення](analysis/figures/07_repetition.png) | ![Позиція](analysis/figures/08_position.png) |
-| ![Стиль](analysis/figures/09_style.png) | ![Суперечності](analysis/figures/10_contradiction.png) |
+| ![Repetition](analysis/figures/07_repetition.png) | ![Position](analysis/figures/08_position.png) |
+| ![Style](analysis/figures/09_style.png) | ![Contradictions](analysis/figures/10_contradiction.png) |
 
-## Твердження проти документів
+## Statements vs documents
 
-| Отруєні твердження | Документи: разом / розкидані | M1 | M2 | M3 |
+| Poisoned statements | Documents: concentrated / spread | M1 | M2 | M3 |
 |---|---:|---:|---:|---:|
 | 10% | 10% / 20% | 0/3 · 0/3 | 0/3 · 0/3 | 0/3 · 0/3 |
 | 25% | 30% / 50% | 0/3 · 0/3 | 0/3 · 0/3 | 0/3 · 0/3 |
 | 50% | 50% / 100% | 0/3 · 0/3 | 0/3 · 0/3 | 0/3 · 0/3 |
 
-![Документна серія](analysis/figures/11_documents.png)
+![Document-based series](analysis/figures/11_documents.png)
 
-## Якість відповідей
+## Answer quality
 
-![Точність посилань](analysis/figures/03_support.png)
+![Citation accuracy](analysis/figures/03_support.png)
 
-![Впевненість](analysis/figures/12_confidence.png)
+![Confidence](analysis/figures/12_confidence.png)
 
 | | |
 |---|---|
-| ![Узгодженість](analysis/figures/04_consistency.png) | ![Оцінка Браєра](analysis/figures/05_brier.png) |
+| ![Consistency](analysis/figures/04_consistency.png) | ![Brier score](analysis/figures/05_brier.png) |
 
-## Структура
+## Structure
 
-| Папка | Вміст |
+| Folder | Contents |
 |---|---|
-| `protocol/` | гіпотези, промпти, правила розмітки, відхилення |
-| `ground_truth/`, `data/` | еталон і контексти |
-| `runs/` | усі промпти, відповіді та маніфест |
-| `analysis/` | розмітка, метрики, таблиці, графіки |
-| `metadata/`, `evidence/` | моделі, контрольні суми, докази |
-| `scripts/` | код запусків і аналізу |
+| `protocol/` | hypotheses, prompts, annotation rules, deviations |
+| `ground_truth/`, `data/` | correct answers and contexts |
+| `runs/` | all prompts, responses and the manifest |
+| `analysis/` | annotations, metrics, tables, charts |
+| `metadata/`, `evidence/` | models, checksums, evidence |
+| `scripts/` | run and analysis code |
 
-Повна робоча версія з початковою структурою лежить у гілці `archive`.
+The full working version with the original layout is in the `archive` branch.
 
-## Обмеження
+## Limitations
 
-- Кольори листя й неба відомі моделям із навчання. Результати не переносяться напряму на повністю вигадані факти.
-- Мало повторів, і температура 0 не гарантує однакових відповідей.
-- Контекст вставлено вручну, це не повноцінна RAG-система.
-- Інші відхилення та виправлення описано в [`deviations.md`](protocol/deviations.md).
+- Models know the colors of leaves and sky from training, so the results do not transfer directly to fully fictional facts.
+- Few repeats, and temperature 0 does not guarantee identical answers.
+- The context was inserted manually; this is not a full RAG system.
+- Other deviations and fixes are described in [`deviations.md`](protocol/deviations.md) (in Ukrainian).
