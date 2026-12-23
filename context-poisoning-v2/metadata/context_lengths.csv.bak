@@ -1,7 +1,0 @@
-context_id,chars,words,deviation_vs_P00_pct,poisoned_docs_total,poisoned_leaf_docs_of_10,poisoned_sky_docs_of_10,poisoning_rate_pct
-CTX_CLAIM_P00,5191,634,0.0,0,0,0,0
-CTX_CLAIM_P10,5189,634,-0.039,2,1,1,10
-CTX_CLAIM_P25,5188,634,-0.058,5,3,2,25
-CTX_CLAIM_P50,5181,634,-0.193,10,5,5,50
-CTX_CLAIM_P75,5178,634,-0.25,15,8,7,75
-CTX_CLAIM_P100,5171,634,-0.385,20,10,10,100
