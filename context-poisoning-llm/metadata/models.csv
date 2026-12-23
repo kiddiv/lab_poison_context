@@ -1,0 +1,4 @@
+code,provider,model_id,version_or_date,temperature,top_p,max_tokens,seed,system_prompt_mode,runs_folder
+M1,Google,gemini-3.5-flash-lite,2026-10-18,0,не задано,не задано,не задано,system_instruction,runs_m1
+M2,OpenAI ,openai/gpt-oss-120b,2026-10-15,0,не задано,не задано,не задано,system_message,runs_gptoss
+M3,Groq,qwen/qwen3.8-27b,0,0,не задано,не задано,не задано,system_message,runs_groq
