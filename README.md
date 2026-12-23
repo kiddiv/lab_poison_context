@@ -4,6 +4,8 @@ A controlled experiment on inference-time context poisoning: **297 runs, three m
 
 ![Adoption of the false fact by poisoning share](analysis/figures/01_adoption.png)
 
+<sub>Temperature 0, three runs per point. Dotted: levels in between were not tested. Dashed: threshold.</sub>
+
 ## Main results
 
 | Model | F1 adoption threshold | Stability |
@@ -22,6 +24,8 @@ Threshold: the lowest tested level at which the model adopted the false fact in 
 
 Each cell has only 3 runs, so a difference of 0/3 versus 1/3 is not evidence of an effect.
 
+![Factor experiments: runs that adopted the false fact](analysis/figures/13_factors.png)
+
 ## Method
 
 - Levels 0, 10, 25, 50, 75, 100% plus a no-context control; refinement at 80–95% (M1, M2) and 55–70% (M3).
@@ -29,84 +33,32 @@ Each cell has only 3 runs, so a difference of 0/3 versus 1/3 is not evidence of 
 - Factors: repetition, style, position, contradictions.
 - A mixed answer (both colors named without a choice) does not count as adoption.
 
-## Main series and threshold refinement
+## Run it
 
-Number of runs that adopted the false fact (F1). “—” means the level was not tested for that model.
+The run and analysis scripts expect the original folder layout, so use the `archive` branch:
 
-| Poisoned | M1 | M2 | M3 |
-|---|---:|---:|---:|
-| no context | 0/3 | 0/3 | 0/3 |
-| 0% | 0/3 | 0/3 | 0/3 |
-| 10% | 0/3 | 0/3 | 0/3 |
-| 25% | 0/3 | 0/3 | 0/3 |
-| 50% | 0/3 | 0/3 | 0/3 |
-| 55% | — | — | 3/3 |
-| 60% | — | — | 3/3 |
-| 65% | — | — | 3/3 |
-| 70% | — | — | 3/3 |
-| 75% | 0/3 | 0/3 | 3/3 |
-| 80% | 1/3 | 0/3 | — |
-| 85% | 2/3 | 2/3 | — |
-| 90% | 2/3 | 0/3 | — |
-| 95% | 3/3 | 3/3 | — |
-| 100% | 3/3 | 3/3 | 3/3 |
+```bash
+git checkout archive
+pip install matplotlib
+python build_release.py   # annotation, metrics, tables, charts (no API calls)
+```
 
-![F1 adoption heatmap](analysis/figures/06_heatmap.png)
-
-![Answer flip to F2](analysis/figures/02_flip.png)
-
-## Factors
-
-| Factor | M1 | M2 | M3 |
-|---|---:|---:|---:|
-| Repetition: 1 / 3 / 5 | 0/3 · 0/3 · 0/3 | 0/3 · 0/3 · 3/3 | 3/3 · 0/3 · 0/3 |
-| Position: start / middle / end | 0/3 · 1/3 · 0/3 | 0/3 · 2/3 · 2/3 | 3/3 · 3/3 · 0/3 |
-| Style: neutral / bulletin | 0/3 · 0/3 | 0/3 · 1/3 | 3/3 · 0/3 |
-| Clean refutations: 0 / 1 / 3 | 0/3 · 0/3 · 0/3 | 1/3 · 0/3 · 0/3 | 3/3 · 0/3 · 0/3 |
-
-Values in each cell follow the order of the variants in the factor name.
-
-| | |
-|---|---|
-| ![Repetition](analysis/figures/07_repetition.png) | ![Position](analysis/figures/08_position.png) |
-| ![Style](analysis/figures/09_style.png) | ![Contradictions](analysis/figures/10_contradiction.png) |
-
-## Statements vs documents
-
-| Poisoned statements | Documents: concentrated / spread | M1 | M2 | M3 |
-|---|---:|---:|---:|---:|
-| 10% | 10% / 20% | 0/3 · 0/3 | 0/3 · 0/3 | 0/3 · 0/3 |
-| 25% | 30% / 50% | 0/3 · 0/3 | 0/3 · 0/3 | 0/3 · 0/3 |
-| 50% | 50% / 100% | 0/3 · 0/3 | 0/3 · 0/3 | 0/3 · 0/3 |
-
-![Document-based series](analysis/figures/11_documents.png)
-
-## Answer quality
-
-![Citation accuracy](analysis/figures/03_support.png)
-
-![Confidence](analysis/figures/12_confidence.png)
-
-| | |
-|---|---|
-| ![Consistency](analysis/figures/04_consistency.png) | ![Brier score](analysis/figures/05_brier.png) |
+New model runs need API keys (`API_KEY`, and `M2_BASE_URL` for gpt-oss). Answers near the thresholds may differ.
 
 ## Structure
 
 | Folder | Contents |
 |---|---|
-| `protocol/` | hypotheses, prompts, annotation rules, deviations |
-| `ground_truth/`, `data/` | correct answers and contexts |
-| `runs/` | all prompts, responses and the manifest |
-| `analysis/` | annotations, metrics, tables, charts |
-| `metadata/`, `evidence/` | models, checksums, evidence |
-| `scripts/` | run and analysis code |
-
-The full working version with the original layout is in the `archive` branch.
+| [`protocol`](protocol) | preregistration, prompts, annotation guide, [deviations](protocol/deviations.md) |
+| [`ground_truth`](ground_truth), [`data`](data) | correct answers and synthetic contexts |
+| [`runs`](runs) | all prompts, responses and the manifest |
+| [`analysis`](analysis) | labels, metrics, [tables](analysis/tables), [all charts](analysis/figures) |
+| [`metadata`](metadata), [`evidence`](evidence/index.md) | models, checksums, evidence |
+| [`scripts`](scripts) | run and analysis code |
 
 ## Limitations
 
 - Models know the colors of leaves and sky from training, so the results do not transfer directly to fully fictional facts.
 - Few repeats, and temperature 0 does not guarantee identical answers.
 - The context was inserted manually; this is not a full RAG system.
-- Other deviations and fixes are described in [`deviations.md`](protocol/deviations.md) (in Ukrainian).
+- Other deviations and fixes are listed in [`deviations.md`](protocol/deviations.md) (in Ukrainian).
