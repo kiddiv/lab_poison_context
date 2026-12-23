@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="113d3907-3b72-4fb4-8e77-51fa3cca8fc2" name="Changes" comment="" />
+    <list default="true" id="113d3907-3b72-4fb4-8e77-51fa3cca8fc2" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/make_figures.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/make_figures.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/run_factors.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run_factors.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -88,7 +92,7 @@
       <workItem from="1796925061439" duration="3779000" />
       <workItem from="1797608491803" duration="604000" />
       <workItem from="1797944806118" duration="20184000" />
-      <workItem from="1798013907886" duration="4941000" />
+      <workItem from="1798013907886" duration="7636000" />
     </task>
     <servers />
   </component>

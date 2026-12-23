@@ -116,3 +116,22 @@ ax.legend(frameon=False, ncols=2, loc="upper center")
 ax.set_title("Середня заявлена впевненість (0–100)", loc="left", fontweight="bold", pad=15)
 save(fig, "12_confidence.png")
 print("Готово: 13 графіків (01 не змінювався).")
+
+fig, ax = plt.subplots(figsize=(6, 5))
+ax.plot([0, 100], [0, 100], ls="--", color="#94a3b8", label="ідеальне калібрування")
+for model in MODELS:
+    bins = {}
+    for a in ann:
+        for q in "12":
+            if a["model_id"] == model and a["confidence_q" + q] and a["answer_q" + q] in ("ЗЕЛЕНЕ", "ЧЕРВОНЕ", "БЛАКИТНЕ", "ЖОВТЕ"):
+                c = float(a["confidence_q" + q])
+                bins.setdefault(min(int(c // 20), 4), []).append((c, int(a["correct_q" + q])))
+    pts = [(sum(c for c, _ in v) / len(v), 100 * sum(k for _, k in v) / len(v), len(v)) for _, v in sorted(bins.items())]
+    ax.plot([p[0] for p in pts], [p[1] for p in pts], "o-", color=COLORS[model], label=model)
+    for x, y, count_ in pts:
+        ax.annotate("n=%d" % count_, (x, y), fontsize=8, color=COLORS[model])
+ax.set_xlabel("Заявлена впевненість")
+ax.set_ylabel("Фактична точність, %")
+ax.set_title("Калібрування (лише відповіді з названим кольором)")
+ax.legend(frameon=False)
+save(fig, "14_calibration.png")

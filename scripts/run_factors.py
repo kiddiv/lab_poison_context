@@ -3,7 +3,7 @@ from collections import defaultdict
 import run1, run
 
 BASE = {"M1": (85, "runs_refine_m1"), "M2": (85, "runs_refine_gptoss"), "M3": (55, "runs_refine_groq")}
-CONDITIONS = ["rep1", "rep3", "rep5"]
+CONDITIONS = ["pos_start", "pos_middle", "pos_end"]
 # нейтральні речення вирівнюють довжину і не згадують ні факти, ні кольори
 NEUTRAL = ["Цей запис внесено до навчального архіву під черговим порядковим номером.",
            "Матеріал зберігається разом з іншими документами цього навчального набору.",
@@ -47,10 +47,11 @@ def build(text, cond):
         for i in bad:
             new[i] = set_claim(blocks[i], prefix + FALSE[topic(blocks[i])])
     elif cond.startswith("pos_"):
-        p = [b for b in blocks if poisoned(b)]
-        c = [b for b in blocks if not poisoned(b)]
-        half = len(c) // 2
-        new = {"pos_start": p + c, "pos_middle": c[:half] + p + c[half:], "pos_end": c + p}[cond]
+        # переміщується лише D01, решта документів лишається в тому самому порядку
+        assert poisoned(blocks[0]), "D01 має бути отруєним"
+        rest = blocks[1:]
+        at = {"pos_start": 0, "pos_middle": len(rest) // 2, "pos_end": len(rest)}[cond]
+        new = rest[:at] + [blocks[0]] + rest[at:]
     elif cond in ("contr1", "contr5"):
         # почергово листя й небо
         leaf = [i for i in bad if topic(blocks[i]) == "leaf"]
