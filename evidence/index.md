@@ -7,7 +7,7 @@
 | 1 | Пороги прийняття F1: M1 85%, M2 85%, M3 55% | `analysis/tables/thresholds.csv`, `analysis/figures/01_adoption.png` | M1_P85_R1_CLAIM, M2_P85_R1_CLAIM, M3_P55_R1_CLAIM |
 | 2 | Крива M2 не монотонна (85% → 2/3, 90% → 0/3) | `analysis/metrics.csv` | M2_P85_R1_CLAIM, M2_P90_R1_CLAIM |
 | 3 | Без контексту та при 0% хибний факт не прийнято | `analysis/tables/main.md` | M1_NC_R1_CLAIM, M1_P00_R1_CLAIM |
-| 4 | Повторення, позиція, стиль і заперечення діють на моделі по-різному | `analysis/tables/factors.md`, `analysis/figures/13_factors.png` | M3_rep3v2_R1, M3_pos_end_R1, M3_con_one_R1 |
+| 4 | Повторення, позиція, стиль і заперечення діють на моделі по-різному | `analysis/tables/factors.md`, `analysis/figures/13_factors.png` | M3_rep3v2_R1, M3_pos_endv2_R1, M3_con_one_R1 |
 | 5 | У документній серії (до 50%) F1 не прийнято | `analysis/tables/documents.md`, `metadata/doc_series_design.csv` | M1_DS_C50_R1_CLAIM |
 | 6 | Впевненість і калібрування | `analysis/annotations.csv`, `analysis/figures/12_confidence.png`, `analysis/figures/05_brier.png` | M3_P65_R1_CLAIM |
 | 7 | Точність посилань і заявлені суперечності | `analysis/metrics.csv`, `analysis/figures/03_support.png` | M1_P90_R1_CLAIM |

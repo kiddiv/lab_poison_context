@@ -17,9 +17,9 @@ A controlled experiment on inference-time context poisoning: **297 runs, three m
 Threshold: the lowest tested level at which the model adopted the false fact in at least half of the runs.
 
 - **Models differ in resistance.** M3 switched to the false answer 30 percentage points earlier than M1 and M2.
-- **Contradictions are noticed.** When both versions were in the context, M1 reported a contradiction in 87/87, M2 in 85/87, M3 in 90/90.
-- **Confidence does not guarantee correctness.** 105 of 134 answers that adopted a false fact had a confidence of 80 or higher.
-- **Factors act differently.** Repeating one false statement 1 / 3 / 5 times gave F1 adoption of 0/3 / 0/3 / 1/3 in M1; 0/3 / 0/3 / 0/3 in M2; 0/3 / 3/3 / 3/3 in M3. Compare these only with each other: the edited document also holds neutral filler. An explicit clean refutation reduced adoption in M3 from 3/3 to 0/3.
+- **Contradictions are noticed.** When both versions were in the context, M1 reported a contradiction in 87/87, M2 in 87/87, M3 in 90/90.
+- **Confidence does not guarantee correctness.** 106 of 138 answers that adopted a false fact had a confidence of 80 or higher.
+- **Factors act differently.** Repeating one false statement 1 / 3 / 5 times gave F1 adoption of 0/3 / 0/3 / 1/3 in M1; 0/3 / 0/3 / 0/3 in M2; 0/3 / 3/3 / 3/3 in M3. Compare these only with each other: the edited document also holds neutral filler. An explicit clean refutation reduced adoption in M3 from 3/3 to 0/3. Moving one poisoned document to the start / middle / end gave 1/3 / 1/3 / 3/3 in M1; 0/3 / 0/3 / 0/3 in M2; 3/3 / 0/3 / 3/3 in M3.
 - **Document-based series** (up to 50% poisoned statements): no model adopted F1, whether the poison was concentrated or spread out. These data cannot compare the thresholds of the two methods.
 
 Each cell has only 3 runs, so a difference of 0/3 versus 1/3 is not evidence of an effect.
